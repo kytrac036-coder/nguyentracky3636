@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài Tập Về Nhà 2 – Công Viên Thành Phố</title>
+
+  <!-- Yêu cầu 2: Thẻ neo "Chuyển đến nội dung chính" ở đầu tệp -->
+  <a href="#noi-dung-chinh" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --xanh-dam:    #1a4d2e;
+      --xanh-nhat:   #4caf77;
+      --xanh-be:     #e8f5e9;
+      --cam:         #e07b39;
+      --trang:       #ffffff;
+      --xam-nhat:    #f5f5f5;
+      --xam-van:     #666666;
+      --den:         #111111;
+      --font-tieu-de: 'Georgia', serif;
+      --font-than:    'Segoe UI', Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-than);
+      color: var(--den);
+      background: var(--xanh-be);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SKIP LINK (yêu cầu 2)
+    ============================================= */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: var(--xanh-dam);
+      color: var(--trang);
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 8px;
+    }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    header {
+      background: var(--xanh-dam);
+      color: var(--trang);
+      padding: 28px 32px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: var(--font-tieu-de);
+      font-size: 2.4rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    header p.tagline {
+      font-size: 1rem;
+      color: var(--xanh-nhat);
+      font-style: italic;
+    }
+
+    /* =============================================
+       NAV (yêu cầu 4: inline-block, width ~80%)
+    ============================================= */
+    nav {
+      display: inline-block;      /* yêu cầu 4 */
+      width: 80%;                 /* yêu cầu 4 */
+      background: var(--xanh-dam);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    /* Wrapper để căn giữa nav inline-block */
+    .nav-wrapper {
+      text-align: center;
+      background: var(--xanh-dam);
+      padding-bottom: 12px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 4px;
+    }
+
+    nav ul li a {
+      display: inline-block;
+      color: var(--trang);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background: var(--xanh-nhat);
+      color: var(--xanh-dam);
+    }
+
+    /* Yêu cầu 5: bộ chọn con cháu – hình ảnh trong nav có chiều rộng ~10% */
+    nav ul li a img {
+      width: 10%;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* =============================================
+       HERO BANNER
+    ============================================= */
+    .hero {
+      background: linear-gradient(135deg, var(--xanh-dam) 0%, var(--xanh-nhat) 100%);
+      color: var(--trang);
+      text-align: center;
+      padding: 70px 24px 60px;
+    }
+
+    .hero h2 {
+      font-family: var(--font-tieu-de);
+      font-size: 2.1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      opacity: 0.93;
+    }
+
+    .hero .cta-btn {
+      display: inline-block;
+      background: var(--cam);
+      color: var(--trang);
+      text-decoration: none;
+      padding: 13px 32px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero .cta-btn:hover {
+      background: #c96828;
+      transform: translateY(-2px);
+    }
+
+    /* =============================================
+       MAIN CONTENT WRAPPER
+    ============================================= */
+    /* Yêu cầu 2: id cho thẻ chính */
+    main#noi-dung-chinh {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* =============================================
+       SECTION TITLES
+    ============================================= */
+    .section-title {
+      font-family: var(--font-tieu-de);
+      font-size: 1.6rem;
+      color: var(--xanh-dam);
+      margin-bottom: 24px;
+      border-left: 5px solid var(--xanh-nhat);
+      padding-left: 14px;
+    }
+
+    /* =============================================
+       GRID (yêu cầu 6 & 7 & 8)
+       Hai cột, mỗi cột ~40%; justify-content, align-items, row-gap
+    ============================================= */
+    .grid {
+      display: grid;
+      grid-template-columns: 40% 40%;   /* yêu cầu 6: hai cột ~40% */
+      justify-content: center;           /* yêu cầu 8 */
+      align-items: start;                /* yêu cầu 8 */
+      row-gap: 32px;                     /* yêu cầu 8 */
+      column-gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .grid .card {
+      background: var(--trang);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .grid .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+    }
+
+    /* Yêu cầu 7: bộ chọn con cháu – hình ảnh trong .grid có width 100% */
+    .grid img {
+      width: 100%;        /* yêu cầu 7 */
+      display: block;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .grid .card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .grid .card-body h3 {
+      font-family: var(--font-tieu-de);
+      font-size: 1.15rem;
+      color: var(--xanh-dam);
+      margin-bottom: 8px;
+    }
+
+    .grid .card-body p {
+      font-size: 0.93rem;
+      color: var(--xam-van);
+      line-height: 1.6;
+    }
+
+    .grid .card-body .tag {
+      display: inline-block;
+      background: var(--xanh-be);
+      color: var(--xanh-dam);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
+    /* =============================================
+       DANH SÁCH (LI) – yêu cầu 3: vô hiệu hóa bằng comment
+    ============================================= */
+    .info-list {
+      background: var(--trang);
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 48px;
+    }
+
+    .info-list ul {
+      padding-left: 20px;
+    }
+
+    /* Yêu cầu 3: định kiểu li bị vô hiệu hóa bằng comment */
+    /*
+    .info-list ul li {
+      list-style-type: disc;
+      color: var(--xanh-dam);
+      font-weight: 600;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--xanh-be);
+    }
+    */
+
+    .info-list ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--xanh-be);
+      font-size: 0.97rem;
+      color: var(--xam-van);
+    }
+
+    .info-list ul li:last-child {
+      border-bottom: none;
+    }
+
+    .info-list ul li strong {
+      color: var(--xanh-dam);
+    }
+
+    /* =============================================
+       FLEX SECTION (yêu cầu 9)
+       flex-wrap và justify-content
+    ============================================= */
+    .flex {
+      display: flex;              /* yêu cầu 9 */
+      flex-wrap: wrap;            /* yêu cầu 9 */
+      justify-content: center;    /* yêu cầu 9 */
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+
+    .flex .flex-card {
+      background: var(--trang);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      width: 220px;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .flex .flex-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Hình ảnh trong .flex – KHÔNG bị ảnh hưởng bởi .grid img (yêu cầu 7) */
+    .flex .flex-card img {
+      width: 100%;
+      display: block;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .flex .flex-card .fc-body {
+      padding: 14px 16px 18px;
+    }
+
+    .flex .flex-card h4 {
+      font-family: var(--font-tieu-de);
+      font-size: 1rem;
+      color: var(--xanh-dam);
+      margin-bottom: 6px;
+    }
+
+    .flex .flex-card p {
+      font-size: 0.85rem;
+      color: var(--xam-van);
+    }
+
+    /* =============================================
+       CONTACT / FORM SECTION
+    ============================================= */
+    .contact-section {
+      background: var(--trang);
+      border-radius: 10px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 48px;
+    }
+
+    .contact-section .form-group {
+      margin-bottom: 18px;
+    }
+
+    .contact-section label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--xanh-dam);
+      margin-bottom: 6px;
+    }
+
+    .contact-section input,
+    .contact-section textarea,
+    .contact-section select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #c8e6c9;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: var(--font-than);
+      color: var(--den);
+      background: var(--xanh-be);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .contact-section input:focus,
+    .contact-section textarea:focus,
+    .contact-section select:focus {
+      border-color: var(--xanh-nhat);
+    }
+
+    .contact-section textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-section .submit-btn {
+      background: var(--xanh-dam);
+      color: var(--trang);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-section .submit-btn:hover {
+      background: var(--xanh-nhat);
+      color: var(--xanh-dam);
+    }
+
+    /* =============================================
+       STATS BAR
+    ============================================= */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 16px;
+      background: var(--xanh-dam);
+      color: var(--trang);
+      padding: 30px 24px;
+      border-radius: 10px;
+      margin-bottom: 48px;
+    }
+
+    .stats-bar .stat {
+      text-align: center;
+      flex: 1 1 160px;
+    }
+
+    .stats-bar .stat .number {
+      font-family: var(--font-tieu-de);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--xanh-nhat);
+    }
+
+    .stats-bar .stat .label {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* =============================================
+       TESTIMONIALS
+    ============================================= */
+    .testimonials {
+      margin-bottom: 48px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background: var(--trang);
+      border-radius: 10px;
+      padding: 24px 26px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--xanh-nhat);
+    }
+
+    .testimonial-card p.quote {
+      font-style: italic;
+      color: var(--xam-van);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-card .author {
+      font-weight: 700;
+      color: var(--xanh-dam);
+      font-size: 0.88rem;
+    }
+
+    /* =============================================
+       EVENTS TABLE
+    ============================================= */
+    .events-section {
+      background: var(--trang);
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 48px;
+      overflow-x: auto;
+    }
+
+    .events-section table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    .events-section th {
+      background: var(--xanh-dam);
+      color: var(--trang);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .events-section td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--xanh-be);
+      color: var(--xam-van);
+    }
+
+    .events-section tr:last-child td {
+      border-bottom: none;
+    }
+
+    .events-section tr:hover td {
+      background: var(--xanh-be);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-green  { background: #c8e6c9; color: #1a4d2e; }
+    .badge-orange { background: #ffe0b2; color: #a14000; }
+    .badge-blue   { background: #bbdefb; color: #1a237e; }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--xanh-dam);
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--xanh-nhat);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer .footer-links {
+      margin-bottom: 10px;
+    }
+
+    footer .footer-links a {
+      margin: 0 10px;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      .contact-section {
+        padding: 24px 20px;
+      }
+
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🌿 Công Viên Thành Phố</h1>
+    <p class="tagline">Nơi thiên nhiên gặp gỡ cộng đồng – Xanh, Sạch, Đẹp</p>
+  </header>
+
+  <!-- NAV WRAPPER (yêu cầu 4: nav inline-block ~80%) -->
+  <div class="nav-wrapper">
+    <nav>
+      <ul>
+        <li><a href="#noi-dung-chinh">🏠 Trang Chủ</a></li>
+        <li><a href="#khu-vuc">🗺️ Khu Vực</a></li>
+        <li><a href="#hoat-dong">🎪 Hoạt Động</a></li>
+        <li><a href="#su-kien">📅 Sự Kiện</a></li>
+        <li><a href="#lien-he">✉️ Liên Hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <h2>Chào Mừng Đến Công Viên Xanh</h2>
+    <p>
+      Khám phá không gian thư giãn rộng lớn với hơn 50 héc-ta cây xanh,
+      hồ nước trong lành và các tiện ích hiện đại dành cho mọi lứa tuổi.
+    </p>
+    <a href="#khu-vuc" class="cta-btn">Khám Phá Ngay</a>
+  </section>
+
+  <!-- MAIN CONTENT (yêu cầu 2: id="noi-dung-chinh") -->
+  <main id="noi-dung-chinh">
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="number">50+</div>
+        <div class="label">Héc-ta Cây Xanh</div>
+      </div>
+      <div class="stat">
+        <div class="number">12</div>
+        <div class="label">Khu Vui Chơi</div>
+      </div>
+      <div class="stat">
+        <div class="number">5000+</div>
+        <div class="label">Khách Mỗi Ngày</div>
+      </div>
+      <div class="stat">
+        <div class="number">24/7</div>
+        <div class="label">Mở Cửa Phục Vụ</div>
+      </div>
+    </div>
+
+    <!-- SECTION: KHU VỰC – GRID (yêu cầu 6, 7, 8) -->
+    <section id="khu-vuc">
+      <h2 class="section-title">Các Khu Vực Nổi Bật</h2>
+
+      <!-- .grid: hai cột 40%, justify-content: center, align-items: start, row-gap: 32px -->
+      <div class="grid">
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80"
+            alt="Rừng cây xanh mát"
+          />
+          <div class="card-body">
+            <h3>Rừng Cây Xanh</h3>
+            <p>
+              Khu rừng nguyên sinh với hàng trăm loài cây bản địa,
+              lý tưởng cho các buổi tản bộ buổi sáng và picnic gia đình.
+            </p>
+            <span class="tag">Thiên Nhiên</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"
+            alt="Hồ nước trong công viên"
+          />
+          <div class="card-body">
+            <h3>Hồ Trung Tâm</h3>
+            <p>
+              Hồ nước rộng 3 héc-ta với cầu gỗ dạo bộ, bến câu cá
+              và dịch vụ thuyền kayak cuối tuần.
+            </p>
+            <span class="tag">Thư Giãn</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+            alt="Sân chơi trẻ em"
+          />
+          <div class="card-body">
+            <h3>Sân Chơi Trẻ Em</h3>
+            <p>
+              Khu vui chơi an toàn với xích đu, cầu trượt và khu
+              cát vận động, được thiết kế đặc biệt cho trẻ 3–12 tuổi.
+            </p>
+            <span class="tag">Gia Đình</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"
+            alt="Sân thể thao ngoài trời"
+          />
+          <div class="card-body">
+            <h3>Khu Thể Thao</h3>
+            <p>
+              Sân bóng đá, bóng rổ, cầu lông và đường chạy bộ dài 2 km
+              phục vụ cộng đồng miễn phí mỗi ngày.
+            </p>
+            <span class="tag">Thể Thao</span>
+          </div>
+        </div>
+
+      </div><!-- /.grid -->
+    </section>
+
+    <!-- SECTION: THÔNG TIN – LIST (yêu cầu 3: li style bị comment) -->
+    <section class="info-list" id="thong-tin">
+      <h2 class="section-title">Thông Tin Tham Quan</h2>
+      <ul>
+        <li><strong>Giờ mở cửa:</strong> 05:00 – 22:00 (tất cả các ngày trong tuần)</li>
+        <li><strong>Vé vào cổng:</strong> Miễn phí cho mọi đối tượng</li>
+        <li><strong>Bãi đỗ xe:</strong> Có bãi xe máy và ô tô, phí theo giờ</li>
+        <li><strong>Dịch vụ ăn uống:</strong> 8 quầy ăn nhẹ và 2 nhà hàng trong khuôn viên</li>
+        <li><strong>WiFi công cộng:</strong> Phủ sóng toàn bộ khu vực nghỉ ngơi</li>
+        <li><strong>Dịch vụ thuê xe đạp:</strong> Giá 20.000 VNĐ/giờ, có sẵn tại cổng chính</li>
+        <li><strong>Hỗ trợ người khuyết tật:</strong> Đường dốc và lối đi ưu tiên trên toàn bộ tuyến đường</li>
+        <li><strong>Thú nuôi:</strong> Được phép mang vào, cần xích dắt và túi vệ sinh</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: HOẠT ĐỘNG – FLEX (yêu cầu 9) -->
+    <section id="hoat-dong">
+      <h2 class="section-title">Hoạt Động &amp; Tiện Ích</h2>
+
+      <!-- .flex: display flex, flex-wrap: wrap, justify-content: center -->
+      <div class="flex">
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80"
+            alt="Leo núi nhân tạo"
+          />
+          <div class="fc-body">
+            <h4>Leo Núi Nhân Tạo</h4>
+            <p>Tường leo cao 8m với nhiều cấp độ từ người mới đến chuyên nghiệp.</p>
+          </div>
+        </div>
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&q=80"
+            alt="Chạy bộ"
+          />
+          <div class="fc-body">
+            <h4>Đường Chạy Bộ</h4>
+            <p>Tuyến đường 2 km quanh hồ với mặt đường cao su chống trơn trượt.</p>
+          </div>
+        </div>
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=400&q=80"
+            alt="Yoga ngoài trời"
+          />
+          <div class="fc-body">
+            <h4>Yoga Ngoài Trời</h4>
+            <p>Lớp học yoga miễn phí mỗi sáng thứ Bảy và Chủ Nhật lúc 6:30.</p>
+          </div>
+        </div>
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&q=80"
+            alt="Bơi lội"
+          />
+          <div class="fc-body">
+            <h4>Hồ Bơi Công Cộng</h4>
+            <p>Hồ bơi tiêu chuẩn Olympic mở cửa từ tháng 4 đến tháng 10.</p>
+          </div>
+        </div>
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1558008258-3256797b43f3?w=400&q=80"
+            alt="Picnic"
+          />
+          <div class="fc-body">
+            <h4>Khu Picnic</h4>
+            <p>50 bàn picnic dưới bóng cây, đặt chỗ trước qua ứng dụng.</p>
+          </div>
+        </div>
+
+        <div class="flex-card">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+            alt="Triển lãm ngoài trời"
+          />
+          <div class="fc-body">
+            <h4>Triển Lãm Nghệ Thuật</h4>
+            <p>Không gian trưng bày tác phẩm nghệ thuật địa phương thay đổi hàng tháng.</p>
+          </div>
+        </div>
+
+      </div><!-- /.flex -->
+    </section>
+
+    <!-- SECTION: SỰ KIỆN – TABLE -->
+    <section class="events-section" id="su-kien">
+      <h2 class="section-title">Lịch Sự Kiện Sắp Tới</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Sự Kiện</th>
+            <th>Địa Điểm</th>
+            <th>Loại</th>
+            <th>Trạng Thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>20/06/2025</td>
+            <td>Lễ Hội Âm Nhạc Mùa Hè</td>
+            <td>Sân Khấu Trung Tâm</td>
+            <td>Âm Nhạc</td>
+            <td><span class="badge badge-green">Mở Đăng Ký</span></td>
+          </tr>
+          <tr>
+            <td>28/06/2025</td>
+            <td>Giải Chạy Bộ 5K Xanh</td>
+            <td>Đường Vành Đai</td>
+            <td>Thể Thao</td>
+            <td><span class="badge badge-orange">Sắp Đầy</span></td>
+          </tr>
+          <tr>
+            <td>05/07/2025</td>
+            <td>Workshop Vẽ Tranh Thiên Nhiên</td>
+            <td>Khu Rừng Cây</td>
+            <td>Nghệ Thuật</td>
+            <td><span class="badge badge-green">Mở Đăng Ký</span></td>
+          </tr>
+          <tr>
+            <td>12/07/2025</td>
+            <td>Ngày Hội Gia Đình</td>
+            <td>Bãi Cỏ Lớn</td>
+            <td>Cộng Đồng</td>
+            <td><span class="badge badge-blue">Miễn Phí</span></td>
+          </tr>
+          <tr>
+            <td>19/07/2025</td>
+            <td>Chiếu Phim Ngoài Trời</td>
+            <td>Sân Khấu Ngoài Trời</td>
+            <td>Giải Trí</td>
+            <td><span class="badge badge-blue">Miễn Phí</span></td>
+          </tr>
+          <tr>
+            <td>26/07/2025</td>
+            <td>Hội Chợ Nông Sản Xanh</td>
+            <td>Cổng Chính</td>
+            <td>Thị Trường</td>
+            <td><span class="badge badge-green">Mở Đăng Ký</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION: NHẬN XÉT -->
+    <section class="testimonials">
+      <h2 class="section-title">Cảm Nhận Từ Khách Tham Quan</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="quote">
+            "Công viên thật sự là ốc đảo xanh giữa lòng thành phố.
+            Tôi và gia đình đến đây mỗi cuối tuần và luôn tìm thấy
+            điều mới mẻ để khám phá."
+          </p>
+          <div class="author">— Nguyễn Thị Lan, Hà Nội</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">
+            "Đường chạy bộ sạch đẹp, không khí trong lành.
+            Đây là địa điểm tôi khuyên tất cả mọi người nên ghé thăm
+            ít nhất một lần."
+          </p>
+          <div class="author">— Trần Minh Tuấn, TP.HCM</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">
+            "Các lớp yoga buổi sáng tuyệt vời! Không gian yên tĩnh
+            và người hướng dẫn rất nhiệt tình. Tôi đã đăng ký thành
+            viên thường xuyên."
+          </p>
+          <div class="author">— Lê Phương Thảo, Đà Nẵng</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: LIÊN HỆ -->
+    <section class="contact-section" id="lien-he">
+      <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+      <div class="form-group">
+        <label for="ho-ten">Họ và Tên</label>
+        <input type="text" id="ho-ten" name="ho-ten" placeholder="Nguyễn Văn A" />
+      </div>
+      <div class="form-group">
+        <label for="email">Địa Chỉ Email</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="chu-de">Chủ Đề</label>
+        <select id="chu-de" name="chu-de">
+          <option value="">-- Chọn chủ đề --</option>
+          <option value="dat-cho">Đặt Chỗ Picnic / Sân</option>
+          <option value="su-kien">Đăng Ký Sự Kiện</option>
+          <option value="ho-tro">Hỗ Trợ Kỹ Thuật</option>
+          <option value="khac">Khác</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tin-nhan">Nội Dung Tin Nhắn</label>
+        <textarea id="tin-nhan" name="tin-nhan" placeholder="Nhập nội dung tin nhắn của bạn tại đây..."></textarea>
+      </div>
+      <button type="button" class="submit-btn">Gửi Tin Nhắn</button>
+    </section>
+
+  </main><!-- /#noi-dung-chinh -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#noi-dung-chinh">Trang Chủ</a>
+      <a href="#khu-vuc">Khu Vực</a>
+      <a href="#su-kien">Sự Kiện</a>
+      <a href="#lien-he">Liên Hệ</a>
+    </div>
+    <p>© 2025 Công Viên Thành Phố. Mọi quyền được bảo lưu.</p>
+    <p style="margin-top:6px; font-size:0.82rem; opacity:0.7;">
+      Địa chỉ: 123 Đường Xanh, Quận 1 &nbsp;|&nbsp; Điện thoại: (024) 3456 7890
+    </p>
+  </footer>
+
+</body>
+</html>
